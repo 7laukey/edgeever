@@ -2,7 +2,6 @@
 import Dropdown from "./dropdown.astro";
 import LanguageSwitcher from "./language-switcher.astro";
 import { Icon } from "astro-icon/components";
-import { getCanonicalContentPath } from "@/data/seo";
 import { getLocalizedPath, getSiteLocale, siteCopy, type SiteLocale } from "@/i18n";
 
 interface Props {
@@ -13,17 +12,6 @@ const { alternateLocales } = Astro.props;
 
 const locale = getSiteLocale(Astro.url.pathname);
 const copy = siteCopy[locale].nav;
-const pricingLabelByLocale: Record<SiteLocale, string> = {
-  "zh-CN": "价格",
-  "zh-TW": "定價",
-  "en-US": "Pricing",
-  es: "Precios",
-  de: "Preise",
-  fr: "Tarifs",
-  ja: "料金",
-  pl: "Cennik",
-  ru: "Тарифы",
-};
 const focusRingClass =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2";
 
@@ -31,10 +19,6 @@ const menuitems = [
   {
     title: copy.features,
     path: `${getLocalizedPath(locale, "/")}#features`,
-  },
-  {
-    title: pricingLabelByLocale[locale],
-    path: getCanonicalContentPath(locale, "/pricing"),
   },
   {
     title: copy.bestPractices,
